@@ -2,242 +2,372 @@
 <html lang="id">
 <head>
 <meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>Kedai Kopi Digital - Kopi Terbaik di Kota</title>
+<title>Kedai Kopi Digital</title>
 <style>
 :root{--coklat:#3e2723; --cream:#ffcc80; --bg:#0d0806; --card:#1e140f}
 *{margin:0; padding:0; box-sizing:border-box; font-family:'Segoe UI'}
-body{background:var(--bg); color:#fff; scroll-behavior:smooth}
-img{max-width:100%}
-
-nav{background:rgba(30,20,15,0.95); padding:15px 5%; display:flex; justify-content:space-between; align-items:center; position:fixed; width:100%; top:0; z-index:100; backdrop-filter:blur(10px)}
+body{background:var(--bg); color:#fff}
+nav{background:rgba(30,20,15,0.95); padding:15px 5%; display:flex; justify-content:space-between; align-items:center; position:fixed; width:100%; top:0; z-index:100}
 .logo{color:var(--cream); font-size:22px; font-weight:800}
-.nav-links{display:flex; gap:20px; align-items:center}
-.nav-links a{color:var(--cream); text-decoration:none; font-weight:600}
+.nav-links{display:flex; gap:15px; align-items:center}
 .hamburger{display:none; font-size:28px; background:none; border:none; color:var(--cream)}
-
-.btn{background:var(--cream); color:#000; padding:12px 24px; border:none; border-radius:8px; font-weight:bold; cursor:pointer}
+.btn{background:var(--cream); color:#000; padding:10px 20px; border:none; border-radius:8px; font-weight:bold; cursor:pointer}
 .btn-outline{border:2px solid var(--cream); background:transparent; color:var(--cream)}
-.btn-small{padding:8px 16px; font-size:14px}
-
+.btn-filter{background:#3e2723; color:#fff; padding:8px 16px; border:none; border-radius:20px; cursor:pointer}
+.btn-filter.active{background:var(--cream); color:#000}
+.cart-btn{position:relative}
+.cart-count{position:absolute; top:-8px; right:-8px; background:red; color:#fff; border-radius:50%; width:20px; height:20px; font-size:12px; display:flex; align-items:center; justify-content:center}
 section{padding:80px 5%; max-width:1200px; margin:0 auto}
-.hero{display:flex; align-items:center; gap:40px; padding-top:120px}
-.hero-text h1{font-size:48px; color:var(--cream)}
-.hero img{width:50%; border-radius:16px}
-
-.section-title{text-align:center; font-size:36px; color:var(--cream); margin-bottom:40px}
-.badge-promo{background:#d32f2f; color:#fff; padding:4px 10px; border-radius:20px; font-size:12px; position:absolute; top:10px; right:10px}
-.menu-grid{display:grid; grid-template-columns:repeat(auto-fit,minmax(280px,1fr)); gap:25px}
-.menu-card{background:var(--card); border-radius:16px; overflow:hidden; border:1px solid #3e2723; position:relative}
-.menu-card img{width:100%; height:200px; object-fit:cover}
+.section-title{text-align:center; font-size:32px; color:var(--cream); margin-bottom:30px}
+.menu-grid{display:grid; grid-template-columns:repeat(auto-fit,minmax(260px,1fr)); gap:20px}
+.menu-card{background:var(--card); border-radius:16px; overflow:hidden; position:relative}
+.menu-card img{width:100%; height:180px; object-fit:cover}
 .menu-card-content{padding:15px}
-.harga{color:#81c784; font-size:20px; font-weight:bold}
-.harga-cor {text-decoration:line-through; color:#888; font-size:14px}
-
-.kontak-grid{display:grid; grid-template-columns:1fr 1fr; gap:30px}
-
-.form-group{margin-bottom:15px}
-input,select,textarea{width:100%; padding:12px; border-radius:8px; background:var(--card); color:#fff; border:1px solid #3e2723}
+.harga{color:#81c784; font-size:18px; font-weight:bold}
+.badge-promo{background:#d32f2f; color:#fff; padding:4px 10px; border-radius:20px; font-size:12px; position:absolute; margin:10px}
 .modal{display:none; position:fixed; top:0; left:0; width:100%; height:100%; background:rgba(0,0,0,0.9); justify-content:center; align-items:center; z-index:1000}
-.modal-content{background:var(--card); padding:30px; border-radius:16px; width:90%; max-width:500px; max-height:90vh; overflow-y:auto}
-.payment-method{display:grid; grid-template-columns:repeat(3,1fr); gap:10px}
-.payment-method label{padding:12px; border:2px solid #3e2723; border-radius:8px; cursor:pointer; text-align:center; font-size:14px}
+.modal-content{background:var(--card); padding:25px; border-radius:16px; width:90%; max-width:500px; max-height:90vh; overflow-y:auto}
+.cart-item{display:flex; justify-content:space-between; align-items:center; padding:10px; background:#000; border-radius:8px; margin-bottom:10px}
+.qty-btn{padding:4px 10px; background:var(--cream); color:#000; border:none; border-radius:4px}
+.payment-method{display:grid; grid-template-columns:repeat(3,1fr); gap:10px; margin:10px 0}
+.payment-method label{padding:10px; border:2px solid #3e2723; border-radius:8px; cursor:pointer; text-align:center; font-size:13px}
 .payment-method input:checked + label{border-color:var(--cream)}
-.status-badge{padding:8px 16px; border-radius:20px; font-size:14px}
-.status-menunggu{background:#ff9800}.status-proses{background:#1976d2}.status-selesai{background:#2e7d32}
-.timeline{display:flex; justify-content:space-between; margin:20px 0}
-.timeline-step{text-align:center; flex:1; opacity:0.3; font-size:12px}
-.timeline-step.active{opacity:1; color:var(--cream)}
-footer{background:var(--card); text-align:center; padding:30px}
-
-/* RESPONSIVE HP */
+.order-card{background:var(--card); padding:15px; border-radius:12px; margin-bottom:15px}
+.status-badge{padding:6px 12px; border-radius:20px; font-size:12px}
+.status-menunggu{background:#ff9800}.status-diproses{background:#1976d2}.status-siap{background:#00bcd4}.status-selesai{background:#2e7d32}
+.estruk{border:2px dashed var(--cream); padding:20px; border-radius:12px; text-align:center; background:#000}
+.qr{width:150px; height:150px; background:#fff; margin:10px auto; padding:10px}
+.stars{font-size:28px; cursor:pointer}
+.stars span{color:#555}
+.stars span.active{color:#ffcc00}
+.review-card{background:#000; padding:10px; border-radius:8px; margin:10px 0}
+.notif{position:fixed; top:80px; right:20px; background:#2e7d32; padding:15px; border-radius:8px; display:none; z-index:2000}
 @media(max-width:768px){
-  .nav-links{display:none; flex-direction:column; position:absolute; top:60px; left:0; width:100%; background:var(--card); padding:20px}
-  .nav-links.show{display:flex}
-  .hamburger{display:block}
-  .hero{flex-direction:column; text-align:center}
-  .hero img{width:100%}
-  .hero-text h1{font-size:32px}
-  .kontak-grid{grid-template-columns:1fr}
-  .payment-method{grid-template-columns:1fr}
-}
+.nav-links{display:none; flex-direction:column; position:absolute; top:60px; left:0; width:100%; background:var(--card); padding:20px}
+.nav-links.show{display:flex}
+.hamburger{display:block}
+.payment-method{grid-template-columns:1fr}
 </style>
 </head>
 <body>
 
+<div class="notif" id="notifikasi">🔔 Pesanan Siap Diambil!</div>
+
 <nav>
   <div class="logo">KEDAI KOPI DIGITAL</div>
   <div class="nav-links" id="navLinks">
-    <a href="#home">Home</a><a href="#promo">Promo</a><a href="#menu">Menu</a><a href="#cek" onclick="showModal('cek')">Cek Pesanan</a><a href="#kontak">Kontak</a>
-    <button class="btn-outline btn-small" onclick="showModal('login')">Login</button>
-    <button class="btn btn-small" onclick="showModal('pesan')">Pesan</button>
+    <button class="btn-outline" onclick="goPage('cara')">Home</button>
+    <button class="btn-outline" onclick="goPage('menu')">Menu</button>
+    <button class="btn-outline cart-btn" onclick="showModal('keranjang')">🛒 Keranjang <span class="cart-count" id="cartCount">0</span></button>
+    <button class="btn-outline" onclick="goPage('riwayat')">Pesanan Saya</button>
+    <button class="btn-outline" onclick="goPage('admin')">Admin</button>
+    <span id="navUser"></span>
+    <button class="btn" onclick="showModal('login')" id="btnLogin">Login</button>
+    <button class="btn" onclick="logout()" id="btnLogout" style="display:none">Logout</button>
   </div>
-  <button class="hamburger" onclick="document.getElementById('navLinks').classList.toggle('show')">☰</button>
+  <button class="hamburger" onclick="toggleNav()">☰</button>
 </nav>
 
-<section id="home" class="hero">
-  <div class="hero-text">
-    <h1>Rasakan Nikmatnya Kopi Asli</h1>
-    <p style="margin:20px 0; color:#ccc">Order online lebih cepat. Ada 12+ menu dan promo setiap minggu. Buka 08.00 - 22.00</p>
-    <button class="btn" onclick="showModal('pesan')">Order Sekarang</button>
-    <button class="btn-outline" onclick="document.getElementById('promo').scrollIntoView()">Lihat Promo</button>
-  </div>
-  <img src="https://images.unsplash.com/photo-1447933601403-0c6688de566e?q=80&w=600">
+<!-- PAGE CARA -->
+<section id="page-cara" class="page">
+  <h2 class="section-title">Cara Penggunaan Aplikasi</h2>
+  <p style="text-align:center">1. Login > 2. Masukkan ke Keranjang > 3. Checkout > 4. Beri Rating</p>
 </section>
 
-<section id="promo">
-  <h2 class="section-title">Promo Spesial Minggu Ini</h2>
-  <div class="menu-grid">
-    <div class="menu-card">
-      <span class="badge-promo">HEMAT 20%</span>
-      <img src="https://images.unsplash.com/photo-1495474472287-4d71bcdd2085?q=80&w=400">
-      <div class="menu-card-content">
-        <h3>Paket Pagi Ceria</h3><p>2 Kopi Susu + 2 Roti Bakar</p>
-        <p class="harga-cor">Rp 80.000</p><p class="harga">Rp 64.000</p>
-        <button class="btn" onclick="pilihProduk('Paket Pagi Ceria', 64000)">Ambil Promo</button>
-      </div>
-    </div>
-    <div class="menu-card">
-      <span class="badge-promo">BUY 1 GET 1</span>
-      <img src="https://images.unsplash.com/photo-1572490122747-3968b75cc699?q=80&w=400">
-      <div class="menu-card-content">
-        <h3>Matcha BOGO</h3><p>Beli 1 Matcha Latte Gratis 1</p>
-        <p class="harga">Rp 25.000</p>
-        <button class="btn" onclick="pilihProduk('Matcha BOGO', 25000)">Ambil Promo</button>
-      </div>
-    </div>
-    <div class="menu-card">
-      <span class="badge-promo">GRATIS ONGKIR</span>
-      <img src="https://images.unsplash.com/photo-1534771033632-1e8ade18ae2a?q=80&w=400">
-      <div class="menu-card-content">
-        <h3>Paket Hemat 4</h3><p>4 Cappuccino + Free Delivery</p>
-        <p class="harga">Rp 88.000</p>
-        <button class="btn" onclick="pilihProduk('Paket Hemat 4', 88000)">Ambil Promo</button>
-      </div>
-    </div>
-  </div>
-</section>
-
-<section id="menu">
+<!-- PAGE MENU -->
+<section id="page-menu" class="page" style="display:none">
   <h2 class="section-title">Menu Lengkap</h2>
-  <div class="menu-grid">
-    <!-- KOPI -->
-    <div class="menu-card"><img src="https://images.unsplash.com/photo-1495474472287-4d71bcdd2085?q=80&w=400"><div class="menu-card-content"><h3>Kopi Susu Gula Aren</h3><p>Signature</p><p class="harga">Rp 22.000</p><button class="btn" onclick="pilihProduk('Kopi Susu Gula Aren', 22000)">Pesan</button></div></div>
-    <div class="menu-card"><img src="https://images.unsplash.com/photo-1514432324607-a09b594b8297?q=80&w=400"><div class="menu-card-content"><h3>Americano</h3><p>Espresso + Air Panas</p><p class="harga">Rp 18.000</p><button class="btn" onclick="pilihProduk('Americano', 18000)">Pesan</button></div></div>
-    <div class="menu-card"><img src="https://images.unsplash.com/photo-1534771033632-1e8ade18ae2a?q=80&w=400"><div class="menu-card-content"><h3>Cappuccino</h3><p>Foam tebal</p><p class="harga">Rp 23.000</p><button class="btn" onclick="pilihProduk('Cappuccino', 23000)">Pesan</button></div></div>
-    <div class="menu-card"><img src="https://images.unsplash.com/photo-1461023058943-07fcbe16d735?q=80&w=400"><div class="menu-card-content"><h3>Vanilla Latte</h3><p>Latte + Sirup Vanilla</p><p class="harga">Rp 24.000</p><button class="btn" onclick="pilihProduk('Vanilla Latte', 24000)">Pesan</button></div></div>
-    <!-- NON KOPI -->
-    <div class="menu-card"><img src="https://images.unsplash.com/photo-1572490122747-3968b75cc699?q=80&w=400"><div class="menu-card-content"><h3>Matcha Latte</h3><p>Premium Grade A</p><p class="harga">Rp 25.000</p><button class="btn" onclick="pilihProduk('Matcha Latte', 25000)">Pesan</button></div></div>
-    <div class="menu-card"><img src="https://images.unsplash.com/photo-1548906657-2a7e2d0b2a5e?q=80&w=400"><div class="menu-card-content"><h3>Chocolate</h3><p>Creamy</p><p class="harga">Rp 21.000</p><button class="btn" onclick="pilihProduk('Chocolate', 21000)">Pesan</button></div></div>
-    <div class="menu-card"><img src="https://images.unsplash.com/photo-1564890369478-c89ca6d9cde9?q=80&w=400"><div class="menu-card-content"><h3>Thai Tea</h3><p>Otentikan</p><p class="harga">Rp 19.000</p><button class="btn" onclick="pilihProduk('Thai Tea', 19000)">Pesan</button></div></div>
-    <!-- MAKAN -->
-    <div class="menu-card"><img src="https://images.unsplash.com/photo-1578985546007-1092d0a2e1b3?q=80&w=400"><div class="menu-card-content"><h3>Roti Bakar Coklat Keju</h3><p>Tebal</p><p class="harga">Rp 18.000</p><button class="btn" onclick="pilihProduk('Roti Bakar', 18000)">Pesan</button></div></div>
-    <div class="menu-card"><img src="https://images.unsplash.com/photo-1603134241553-4300c6740a4c?q=80&w=400"><div class="menu-card-content"><h3>Nasi Goreng Senja</h3><p>+ Telur</p><p class="harga">Rp 25.000</p><button class="btn" onclick="pilihProduk('Nasi Goreng', 25000)">Pesan</button></div></div>
-    <div class="menu-card"><img src="https://images.unsplash.com/photo-1630384060421-cb20d0e1a9f1?q=80&w=400"><div class="menu-card-content"><h3>Kentang Goreng</h3><p>Saus BBQ</p><p class="harga">Rp 15.000</p><button class="btn" onclick="pilihProduk('Kentang Goreng', 15000)">Pesan</button></div></div>
-    <div class="menu-card"><img src="https://images.unsplash.com/photo-1625938143081-46c3e3a8c3f0?q=80&w=400"><div class="menu-card-content"><h3>Cireng Isi Ayam</h3><p>4 pcs</p><p class="harga">Rp 12.000</p><button class="btn" onclick="pilihProduk('Cireng Ayam', 12000)">Pesan</button></div></div>
-    <div class="menu-card"><img src="https://images.unsplash.com/photo-1551024601-bec78aea704b?q=80&w=400"><div class="menu-card-content"><h3>Pisang Nugget</h3><p>Topping Coklat</p><p class="harga">Rp 14.000</p><button class="btn" onclick="pilihProduk('Pisang Nugget', 14000)">Pesan</button></div></div>
+  <div style="text-align:center; margin-bottom:20px; display:flex; gap:10px; justify-content:center; flex-wrap:wrap">
+    <button class="btn-filter active" onclick="filterMenu('semua', this)">Semua</button>
+    <button class="btn-filter" onclick="filterMenu('kopi', this)">Kopi</button>
+    <button class="btn-filter" onclick="filterMenu('nonkopi', this)">Non Kopi</button>
+    <button class="btn-filter" onclick="filterMenu('makanan', this)">Makanan</button>
+    <button class="btn-filter" onclick="filterMenu('promo', this)">Promo</button>
   </div>
+  <div class="menu-grid" id="menuGrid"></div>
 </section>
 
-<section id="kontak">
-  <h2 class="section-title">Hubungi Kami</h2>
-  <div class="kontak-grid">
-    <div>
-      <h3>Alamat</h3><p>Jl. Digital No. 88, Depok, Jawa Barat</p>
-      <h3 style="margin-top:20px">Jam Buka</h3><p>Senin - Minggu: 08.00 - 22.00</p>
-      <h3 style="margin-top:20px">WhatsApp</h3><p>0895-3552-20452</p>
-    </div>
-    <div><img src="https://images.unsplash.com/photo-1554118811-1e0d58224f24?q=80&w=500" style="border-radius:12px"></div>
-  </div>
+<!-- PAGE RIWAYAT -->
+<section id="page-riwayat" class="page" style="display:none">
+  <h2 class="section-title">Pesanan Saya</h2>
+  <div id="listRiwayat"></div>
+</section>
+
+<!-- PAGE ADMIN -->
+<section id="page-admin" class="page" style="display:none">
+  <h2 class="section-title">Dashboard Admin</h2>
+  <h3>Ulasan Pelanggan</h3>
+  <div id="listUlasan"></div>
+  <h3 style="margin-top:20px">Semua Pesanan</h3>
+  <div id="listAdmin"></div>
 </section>
 
 <!-- MODAL LOGIN -->
 <div class="modal" id="modalLogin"><div class="modal-content">
-  <h3>Login / Daftar Member</h3>
-  <div class="form-group"><input type="text" id="regNama" placeholder="Nama Lengkap"></div>
-  <div class="form-group"><input type="email" id="regEmail" placeholder="Email"></div>
-  <div class="form-group"><input type="password" id="regPass" placeholder="Password"></div>
-  <div class="form-group"><input type="tel" id="regNohp" placeholder="No WhatsApp"></div>
-  <button class="btn" onclick="daftar()">Daftar / Masuk</button>
+  <h3>Login untuk Pesan</h3>
+  <input type="email" id="regEmail" placeholder="Email" style="margin:10px 0">
+  <input type="text" id="regNama" placeholder="Nama" style="margin:10px 0">
+  <button class="btn" onclick="daftar()" style="width:100%">Masuk / Daftar</button>
   <button class="btn-outline" onclick="closeModal('login')" style="width:100%; margin-top:10px">Tutup</button>
 </div></div>
 
-<!-- MODAL PESAN -->
-<div class="modal" id="modalPesan"><div class="modal-content">
-  <h3>Formulir Pesanan</h3>
-  <div id="ringkasanPesanan"></div>
-  <div class="form-group"><input type="text" id="namaPesanan" placeholder="Nama Pemesan"></div>
-  <div class="form-group"><input type="email" id="emailPesanan" placeholder="Email"></div>
-  <div class="form-group"><input type="tel" id="nohpPesanan" placeholder="No WhatsApp"></div>
-  <div class="form-group"><select id="tipePesanan"><option>Dine In</option><option>Take Away</option></select></div>
-  
+<!-- MODAL KERANJANG + BAYAR -->
+<div class="modal" id="modalKeranjang"><div class="modal-content">
+  <h3>Checkout Pesanan</h3>
+  <div id="listKeranjang"></div>
+  <h3>Total: Rp <span id="totalKeranjang">0</span></h3>
   <h4>Metode Pembayaran</h4>
   <div class="payment-method">
-    <input type="radio" name="bayar" id="tf" checked style="display:none"><label for="tf">Transfer</label>
+    <input type="radio" name="bayar" id="tf" checked style="display:none"><label for="tf">Transfer BCA</label>
     <input type="radio" name="bayar" id="qris" style="display:none"><label for="qris">QRIS</label>
-    <input type="radio" name="bayar" id="cash" style="display:none"><label for="cash">Cash</label>
+    <input type="radio" name="bayar" id="cash" style="display:none"><label for="cash">Bayar di Kasir</label>
   </div>
-  <div id="infoBayar" style="background:var(--bg); padding:10px; border-radius:8px; margin:10px 0; font-size:14px"></div>
-  <div class="form-group"><label>Upload Bukti Bayar</label><input type="file" id="buktiBayar"></div>
-  <h3>Total: Rp <span id="totalBayar">0</span></h3>
-  <button class="btn" onclick="kirimPesanan()">Konfirmasi Pesanan</button>
-  <button class="btn-outline" onclick="closeModal('pesan')" style="width:100%; margin-top:10px">Batal</button>
+  <div id="infoBayar" style="background:#000; padding:10px; border-radius:8px; margin:10px 0; font-size:14px"></div>
+  <div><label>Upload Bukti Bayar</label><input type="file" id="buktiBayar"></div>
+  <button class="btn" onclick="checkoutKeranjang()" style="width:100%; margin-top:15px">Bayar & Pesan Sekarang</button>
+  <button class="btn-outline" onclick="closeModal('keranjang')" style="width:100%; margin-top:10px">Lanjut Belanja</button>
 </div></div>
 
-<!-- MODAL CEK -->
-<div class="modal" id="modalCek"><div class="modal-content">
-  <h3>Lacak Status Pesanan</h3>
-  <div class="form-group"><input type="text" id="inputKode" placeholder="Kode Pesanan: KKD-123456"></div>
-  <button class="btn" onclick="cekStatus()">Cek Sekarang</button>
-  <div id="hasilCek" style="margin-top:20px"></div>
-  <button class="btn-outline" onclick="closeModal('cek')" style="width:100%; margin-top:10px">Tutup</button>
+<!-- MODAL RATING BARU -->
+<div class="modal" id="modalRating"><div class="modal-content">
+  <h3>Beri Rating Pesanan</h3>
+  <p id="ratingKode"></p>
+  <div class="stars" id="starRating">
+    <span onclick="setRating(1)">★</span><span onclick="setRating(2)">★</span>
+    <span onclick="setRating(3)">★</span><span onclick="setRating(4)">★</span>
+    <span onclick="setRating(5)">★</span>
+  </div>
+  <textarea id="ulasanText" placeholder="Tulis ulasan kamu..." rows="4" style="width:100%; margin:10px 0"></textarea>
+  <button class="btn" onclick="kirimUlasan()" style="width:100%">Kirim Ulasan</button>
 </div></div>
 
-<!-- MODAL SUKSES -->
-<div class="modal" id="modalSukses"><div class="modal-content" style="text-align:center">
-  <h2 style="color:#81c784">Pesanan Berhasil!</h2>
-  <p>Kode Pesanan Kamu:</p><h1 id="kodePesanan" style="color:var(--cream); font-size:32px"></h1>
-  <button class="btn" onclick="closeModal('sukses')">Oke</button>
+<!-- MODAL E-STRUK -->
+<div class="modal" id="modalStruk"><div class="modal-content">
+  <div class="estruk">
+    <h2>KEDAI KOPI DIGITAL</h2>
+    <p>E-STRUK PESAN</p>
+    <h1 id="kodeStruk" style="color:var(--cream)"></h1>
+    <div class="qr"><img src="" id="qrCode"></div>
+    <div id="detailStruk"></div>
+    <h3>Status: <span id="statusStruk"></span></h3>
+  </div>
+  <button class="btn" onclick="closeModal('struk')" style="width:100%; margin-top:15px">Tutup</button>
 </div></div>
-
-<footer><p>© 2026 Kedai Kopi Digital</p></footer>
 
 <script>
-let produkDipilih = {nama:"", harga:0};
-function showModal(id){ document.getElementById('modal'+id.charAt(0).toUpperCase()+id.slice(1)).style.display='flex' }
-function closeModal(id){ document.getElementById('modal'+id.charAt(0).toUpperCase()+id.slice(1)).style.display='none' }
+let user = null; let keranjang = []; let filterAktif = 'semua'; let ratingSementara = {kode:'', rating:0};
 
-function pilihProduk(nama, harga){
-  produkDipilih = {nama, harga};
-  document.getElementById('ringkasanPesanan').innerHTML = `<p><b>${nama}</b> - Rp ${harga.toLocaleString()}</p>`;
-  document.getElementById('totalBayar').innerText = harga.toLocaleString();
-  updateInfoBayar(); showModal('pesan');
+const menuData = [
+  {nama:"Paket Hemat 4", harga:88000, img:"https://images.unsplash.com/photo-1511920170033-f8396924c348?q=80&w=400", kategori:"promo"},
+  {nama:"Paket Pagi Ceria", harga:64000, img:"https://images.unsplash.com/photo-1495474472287-4d71bcdd2085?q=80&w=400", kategori:"promo"},
+  {nama:"Kopi Susu Gula Aren", harga:22000, img:"https://images.unsplash.com/photo-1510707577719-ae7c14805e3a?q=80&w=400", kategori:"kopi"},
+  {nama:"Americano", harga:18000, img:"https://images.unsplash.com/photo-1514432324607-a09b594b8297?q=80&w=400", kategori:"kopi"},
+  {nama:"Cappuccino", harga:23000, img:"https://images.unsplash.com/photo-1572442388796-11668a67e53d?q=80&w=400", kategori:"kopi"},
+  {nama:"Chocolate Creamy", harga:21000, img:"https://images.unsplash.com/photo-1544787219-7f47ccb76574?q=80&w=400", kategori:"nonkopi"},
+  {nama:"Matcha Latte", harga:25000, img:"https://images.unsplash.com/photo-1572490122747-3968b75cc699?q=80&w=400", kategori:"nonkopi"},
+  {nama:"Thai Tea", harga:19000, img:"https://images.unsplash.com/photo-1564890369478-c89ca6d9cde9?q=80&w=400", kategori:"nonkopi"},
+  {nama:"Roti Bakar Keju", harga:18000, img:"https://images.unsplash.com/photo-1627308595194-3c3a9f7c3c4f?q=80&w=400", kategori:"makanan"},
+  {nama:"Nasi Goreng Senja", harga:25000, img:"https://images.unsplash.com/photo-1603134241553-4300c6740a4c?q=80&w=400", kategori:"makanan"},
+  {nama:"Kentang Goreng", harga:15000, img:"https://images.unsplash.com/photo-1585106645590-56375cd0610e?q=80&w=400", kategori:"makanan"},
+  {nama:"Cireng Isi Ayam", harga:12000, img:"https://images.unsplash.com/photo-1625943558748-1d4b7b8f7f1c?q=80&w=400", kategori:"makanan"}
+];
+
+function toggleNav(){ document.getElementById('navLinks').classList.toggle('show') }
+function goPage(id){
+  toggleNav();
+  document.querySelectorAll('.page').forEach(p=>p.style.display='none');
+  document.getElementById('page-'+id).style.display='block';
+  window.scrollTo(0,0);
+  if(id=='menu') loadMenu();
+  if(id=='riwayat') loadRiwayat();
+  if(id=='admin') loadAdmin();
 }
+
+function filterMenu(kategori, el){
+  filterAktif = kategori;
+  document.querySelectorAll('.btn-filter').forEach(b=>b.classList.remove('active'));
+  el.classList.add('active'); loadMenu();
+}
+
+function loadMenu(){
+  let data = filterAktif == 'semua'? menuData : menuData.filter(m=>m.kategori == filterAktif);
+  let html='';
+  data.forEach(item=>{
+    let badge = item.kategori == 'promo'? '<span class="badge-promo">PROMO</span>' : '';
+    html+=`<div class="menu-card">${badge}<img src="${item.img}" onerror="this.src='https://via.placeholder.com/400x300/3e2723/ffcc80?text=Menu'"><div class="menu-card-content"><h3>${item.nama}</h3><p class="harga">Rp ${item.harga.toLocaleString()}</p><button class="btn" onclick="tambahKeranjang('${item.nama}', ${item.harga})">+ Pesan</button></div></div>`;
+  });
+  document.getElementById('menuGrid').innerHTML=html;
+}
+
+function tambahKeranjang(nama, harga){
+  if(!user) return showModal('login');
+  let item = keranjang.find(k=>k.nama==nama);
+  if(item) item.qty++; else keranjang.push({nama, harga, qty:1});
+  updateCartCount(); alert(nama+' ditambah ke keranjang!');
+}
+
+function updateCartCount(){
+  let total = keranjang.reduce((a,b)=>a+b.qty,0);
+  document.getElementById('cartCount').innerText = total;
+}
+
+function showKeranjang(){
+  let html = keranjang.length==0? '<p>Keranjang kosong</p>' : '';
+  let total = 0;
+  keranjang.forEach((item, i)=>{
+    total += item.harga * item.qty;
+    html+=`<div class="cart-item"><div><b>${item.nama}</b><br>Rp ${item.harga.toLocaleString()} x ${item.qty}</div><div><button class="qty-btn" onclick="ubahQty(${i}, -1)">-</button><button class="qty-btn" onclick="ubahQty(${i}, 1)">+</button><button class="qty-btn" onclick="hapusItem(${i})" style="background:red; color:#fff">x</button></div></div>`;
+  });
+  document.getElementById('listKeranjang').innerHTML = html;
+  document.getElementById('totalKeranjang').innerText = total.toLocaleString();
+  updateInfoBayar();
+}
+
 document.querySelectorAll('input[name="bayar"]').forEach(r=>r.onchange=updateInfoBayar);
 function updateInfoBayar(){
   let val = document.querySelector('input[name="bayar"]:checked').id;
   let info = document.getElementById('infoBayar');
-  if(val=='tf') info.innerHTML = 'BCA 1234567890 a.n Kedai Kopi Digital';
-  if(val=='qris') info.innerHTML = 'Scan QRIS di kasir';
-  if(val=='cash') info.innerHTML = 'Bayar di kasir saat ambil';
+  if(val=='tf') info.innerHTML = 'Transfer ke: BCA 1234567890 a.n Kedai Kopi Digital';
+  if(val=='qris') info.innerHTML = 'Scan QRIS dan upload bukti pembayaran';
+  if(val=='cash') info.innerHTML = 'Bayar langsung ke kasir saat ambil pesanan';
 }
-function daftar(){ alert('Pendaftaran Berhasil!'); closeModal('login'); }
-function kirimPesanan(){
+
+function ubahQty(i, val){ keranjang[i].qty += val; if(keranjang[i].qty <= 0) keranjang.splice(i,1); showKeranjang(); updateCartCount(); }
+function hapusItem(i){ keranjang.splice(i,1); showKeranjang(); updateCartCount(); }
+
+function checkoutKeranjang(){
+  if(keranjang.length==0) return alert('Keranjang kosong');
   let kode = 'KKD-' + Date.now().toString().slice(-6);
-  let pesanan = {kode, nama:document.getElementById('namaPesanan').value, produk:produkDipilih, status:'Menunggu Pembayaran', waktu:new Date().toLocaleString()};
-  let semua = JSON.parse(localStorage.getItem('pesananKopi')) || []; semua.push(pesanan); localStorage.setItem('pesananKopi', JSON.stringify(semua));
-  document.getElementById('kodePesanan').innerText = kode; closeModal('pesan'); showModal('sukses');
-}
-function cekStatus(){
-  let kode = document.getElementById('inputKode').value;
+  let total = keranjang.reduce((a,b)=>a+b.harga*b.qty,0);
+  let metode = document.querySelector('input[name="bayar"]:checked').id;
+  let pesanan = { kode, user:user.email, nama:user.nama, items:keranjang, total, metode, status:'Menunggu Pembayaran', waktu:new Date().toLocaleString(), rating:null };
   let semua = JSON.parse(localStorage.getItem('pesananKopi')) || [];
-  let p = semua.find(x=>x.kode==kode);
-  if(!p) return document.getElementById('hasilCek').innerHTML = '<p style="color:red">Kode tidak ditemukan</p>';
-  let steps = ['Menunggu Pembayaran', 'Diproses', 'Selesai'];
-  let stepHtml = '<div class="timeline">';
-  steps.forEach(s=>{ let active = steps.indexOf(p.status) >= steps.indexOf(s) ? 'active' : ''; stepHtml += `<div class="timeline-step ${active}"><b>${s}</b></div>`; });
-  document.getElementById('hasilCek').innerHTML = `<h4>${p.kode}</h4><p>${p.produk.nama} - Rp ${p.produk.harga.toLocaleString()}</p><p>Status: <span class="status-badge status-${p.status.toLowerCase().split(' ')[0]}">${p.status}</span></p>${stepHtml}</div>`;
+  semua.push(pesanan); localStorage.setItem('pesananKopi', JSON.stringify(semua));
+
+  document.getElementById('kodeStruk').innerText = kode;
+  document.getElementById('qrCode').src = `https://api.qrserver.com/v1/create-qr-code/?size=150x150&data=${kode}`;
+  let listItems = keranjang.map(i=>`${i.nama} x${i.qty} - Rp ${(i.harga*i.qty).toLocaleString()}`).join('<br>');
+  document.getElementById('detailStruk').innerHTML = listItems + `<hr><b>Total: Rp ${total.toLocaleString()}</b><br>Metode: ${metode}`;
+  document.getElementById('statusStruk').innerText = 'Menunggu Pembayaran';
+
+  keranjang = []; updateCartCount();
+  closeModal('keranjang'); showModal('struk'); goPage('riwayat');
 }
+
+function showModal(id){
+  if(id=='keranjang') showKeranjang();
+  document.getElementById('modal'+id.charAt(0).toUpperCase()+id.slice(1)).style.display='flex'
+}
+function closeModal(id){ document.getElementById('modal'+id.charAt(0).toUpperCase()+id.slice(1)).style.display='none' }
+
+function daftar(){
+  user = { nama:document.getElementById('regNama').value, email:document.getElementById('regEmail').value };
+  localStorage.setItem('userKopi', JSON.stringify(user)); updateNav(); closeModal('login');
+}
+function logout(){ user=null; keranjang=[]; localStorage.removeItem('userKopi'); updateNav(); goPage('cara'); }
+function updateNav(){
+  user = JSON.parse(localStorage.getItem('userKopi'));
+  if(user){
+    document.getElementById('navUser').innerText = 'Halo, '+user.nama;
+    document.getElementById('btnLogin').style.display='none';
+    document.getElementById('btnLogout').style.display='inline-block';
+  }
+}
+
+// FITUR RATING BARU
+function bukaRating(kode){
+  ratingSementara.kode = kode;
+  ratingSementara.rating = 0;
+  document.getElementById('ratingKode').innerText = 'Kode: '+kode;
+  document.querySelectorAll('#starRating span').forEach(s=>s.classList.remove('active'));
+  showModal('rating');
+}
+function setRating(n){
+  ratingSementara.rating = n;
+  document.querySelectorAll('#starRating span').forEach((s,i)=>{ s.classList.toggle('active', i<n) });
+}
+function kirimUlasan(){
+  if(ratingSementara.rating==0) return alert('Pilih bintang dulu');
+  let semua = JSON.parse(localStorage.getItem('pesananKopi'));
+  let p = semua.find(x=>x.kode==ratingSementara.kode);
+  p.rating = { bintang:ratingSementara.rating, ulasan:document.getElementById('ulasanText').value, waktu:new Date().toLocaleString() };
+  localStorage.setItem('pesananKopi', JSON.stringify(semua));
+  alert('Terima kasih atas ulasannya!');
+  closeModal('rating'); loadRiwayat(); loadAdmin();
+}
+
+function loadRiwayat(){
+  let semua = JSON.parse(localStorage.getItem('pesananKopi')) || [];
+  let milikku = semua.filter(p=>p.user==user?.email).reverse();
+  let html = milikku.length==0? '<p>Belum ada pesanan</p>' : '';
+  milikku.forEach(p=>{
+    let warna = p.status.includes('Menunggu')?'status-menunggu':p.status.includes('Diproses')?'status-diproses':p.status.includes('Siap')?'status-siap':'status-selesai';
+    let listItems = p.items.map(i=>`${i.nama} x${i.qty}`).join(', ');
+    let btnRating = p.status=='Selesai' &&!p.rating? `<button class="btn" style="width:100%; margin-top:10px" onclick="bukaRating('${p.kode}')">Beri Rating ⭐</button>` : '';
+    let sudahRating = p.rating? `<div class="review-card">Rating: ${'★'.repeat(p.rating.bintang)}<br>"${p.rating.ulasan}"</div>` : '';
+    html+=`<div class="order-card">
+      <div style="display:flex; justify-content:space-between">
+        <h4>${p.kode}</h4><span class="status-badge ${warna}">${p.status}</span>
+      </div>
+      <p>${listItems}</p>
+      <p><b>Total: Rp ${p.total.toLocaleString()}</b> | Bayar: ${p.metode}</p>
+      <button class="btn" style="width:100%" onclick="lihatStruk('${p.kode}')">Lihat E-Struk</button>
+      ${btnRating} ${sudahRating}
+    </div>`;
+  });
+  document.getElementById('listRiwayat').innerHTML=html;
+}
+
+function lihatStruk(kode){
+  let semua = JSON.parse(localStorage.getItem('pesananKopi'));
+  let p = semua.find(x=>x.kode==kode);
+  document.getElementById('kodeStruk').innerText = p.kode;
+  document.getElementById('qrCode').src = `https://api.qrserver.com/v1/create-qr-code/?size=150x150&data=${p.kode}`;
+  let listItems = p.items.map(i=>`${i.nama} x${i.qty} - Rp ${(i.harga*i.qty).toLocaleString()}`).join('<br>');
+  document.getElementById('detailStruk').innerHTML = listItems + `<hr><b>Total: Rp ${p.total.toLocaleString()}</b><br>Metode: ${p.metode}`;
+  document.getElementById('statusStruk').innerText = p.status;
+  showModal('struk');
+}
+
+function loadAdmin(){
+  let semua = JSON.parse(localStorage.getItem('pesananKopi')) || [];
+  // LOAD ULASAN
+  let ulasan = semua.filter(p=>p.rating).reverse();
+  let htmlUlasan = ulasan.length==0? '<p>Belum ada ulasan</p>' : '';
+  ulasan.forEach(p=>{
+    htmlUlasan+=`<div class="review-card">
+      <b>${p.nama} - ${p.kode}</b><br>
+      Rating: ${'★'.repeat(p.rating.bintang)}<br>
+      "${p.rating.ulasan}"
+    </div>`;
+  });
+  document.getElementById('listUlasan').innerHTML = htmlUlasan;
+
+  // LOAD PESAN
+  let html='';
+  semua.reverse().forEach(p=>{
+    let listItems = p.items.map(i=>`${i.nama} x${i.qty}`).join(', ');
+    html+=`<div class="order-card">
+      <h4>${p.kode} - ${p.nama}</h4>
+      <p>${listItems}</p>
+      <p><b>Total: Rp ${p.total.toLocaleString()}</b> | Bayar: ${p.metode}</p>
+      <select onchange="updateStatus('${p.kode}', this.value)">
+        <option ${p.status=='Menunggu Pembayaran'?'selected':''}>Menunggu Pembayaran</option>
+        <option ${p.status=='Diproses'?'selected':''}>Diproses</option>
+        <option ${p.status=='Siap Diambil'?'selected':''}>Siap Diambil</option>
+        <option ${p.status=='Selesai'?'selected':''}>Selesai</option>
+      </select>
+    </div>`;
+  });
+  document.getElementById('listAdmin').innerHTML=html || '<p>Belum ada pesanan</p>';
+}
+function updateStatus(kode, status){
+  let semua = JSON.parse(localStorage.getItem('pesananKopi'));
+  let p = semua.find(x=>x.kode==kode); p.status=status;
+  localStorage.setItem('pesananKopi', JSON.stringify(semua)); loadAdmin(); loadRiwayat();
+}
+
+updateNav(); goPage('cara');
 </script>
 </body>
 </html>
